@@ -1,0 +1,166 @@
+{
+  "word": "n8 linear n3 tanh n2",
+  "n_connections": 30,
+  "n_params": 35,
+  "ct": 1490,
+  "alpha": 0.5731,
+  "pggg_seed": 8,
+  "search": {
+    "fitness": 0.5038592841282521,
+    "r_train": 1.7803968078143,
+    "r_val": 1.788360098208602,
+    "r_val_tracks": [
+      1.783577339274347,
+      1.7931428571428571
+    ],
+    "generation": 92
+  },
+  "per_track": {
+    "train_rapida": {
+      "fitness": 1.8045,
+      "progress": 1.0027,
+      "finished": true,
+      "crashed": false,
+      "steps": 322
+    },
+    "train_horquillas": {
+      "fitness": 1.7485,
+      "progress": 1.0019,
+      "finished": true,
+      "crashed": false,
+      "steps": 384
+    },
+    "train_tecnica": {
+      "fitness": 1.7847,
+      "progress": 1.0031,
+      "finished": true,
+      "crashed": false,
+      "steps": 380
+    },
+    "train_mixta": {
+      "fitness": 1.7839,
+      "progress": 1.0012,
+      "finished": true,
+      "crashed": false,
+      "steps": 359
+    },
+    "val_tecnica": {
+      "fitness": 1.7836,
+      "progress": 1.0025,
+      "finished": true,
+      "crashed": false,
+      "steps": 340
+    },
+    "val_rapida": {
+      "fitness": 1.7931,
+      "progress": 1.0022,
+      "finished": true,
+      "crashed": false,
+      "steps": 362
+    }
+  },
+  "weights": [
+    5.438796538800911,
+    -1.9019427012458348,
+    -0.7908718854458079,
+    -0.4094042181091207,
+    -0.8720446138598177,
+    3.090713035410218,
+    -5.466581542247959,
+    3.2412663551226384,
+    0.30984744729860286,
+    -0.5079944754184934,
+    0.18928102877205852,
+    -6.55103057720976,
+    0.4504074000368332,
+    -0.32673059115582576,
+    -1.271679630322275,
+    0.7188500115302596,
+    -0.5913752303817719,
+    0.7488096576527637,
+    1.9390644295929595,
+    -1.5621201482709612,
+    -0.49602501106293256,
+    0.3840776024168464,
+    -2.0266355500715956,
+    2.0228610814180317,
+    0.1891687529607064,
+    0.7502113892408193,
+    0.3694158687130015,
+    7.545861560924553,
+    -0.8008618469467881,
+    -4.385807962945289,
+    0.40815536672339214,
+    0.010051326567535648,
+    -2.210729716025923,
+    3.6328577259272663,
+    -0.3938721891354186
+  ],
+  "top": [
+    {
+      "word": "n8 linear n3 tanh n2",
+      "n_connections": 30,
+      "r_val": 1.788360098208602,
+      "fitness": 0.5038592841282521
+    },
+    {
+      "word": "n8 tanh n2 tanh n2",
+      "n_connections": 20,
+      "r_val": 1.7750399199781755,
+      "fitness": 0.5029074877274644
+    },
+    {
+      "word": "n8 tanh n3 tanh n2",
+      "n_connections": 30,
+      "r_val": 1.7832099663544603,
+      "fitness": 0.5023835138454478
+    },
+    {
+      "word": "n8 linear n2 tanh n4 tanh n2",
+      "n_connections": 32,
+      "r_val": 1.782378103119032,
+      "fitness": 0.5015721233011077
+    },
+    {
+      "word": "n8 linear n2 linear n4 tanh n2",
+      "n_connections": 32,
+      "r_val": 1.7809169773574611,
+      "fitness": 0.5011534377141296
+    },
+    {
+      "word": "n8 linear n4 linear n2",
+      "n_connections": 40,
+      "r_val": 1.7874378466854597,
+      "fitness": 0.5007299122831548
+    },
+    {
+      "word": "n8 tanh n4 tanh n2",
+      "n_connections": 40,
+      "r_val": 1.785944166590888,
+      "fitness": 0.5003018982520553
+    },
+    {
+      "word": "n8 linear n2 linear n5 tanh n2",
+      "n_connections": 36,
+      "r_val": 1.7788844230244614,
+      "fitness": 0.4994249690015521
+    },
+    {
+      "word": "n8 linear n3 linear n2",
+      "n_connections": 30,
+      "r_val": 1.771383468218605,
+      "fitness": 0.4989946308046185
+    },
+    {
+      "word": "n8 linear n4 tanh n2",
+      "n_connections": 40,
+      "r_val": 1.7769748113121762,
+      "fitness": 0.4977317294969404
+    }
+  ],
+  "pggg_generations": 20,
+  "architectures_seen": 66,
+  "architectures_trained": 35,
+  "cache_hits": 365,
+  "search_minutes": 50.2
+}

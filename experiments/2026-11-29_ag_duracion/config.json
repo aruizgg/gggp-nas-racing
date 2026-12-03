@@ -1,0 +1,43 @@
+{
+  "name": "ag_duracion",
+  "description": "Fase 3, paso 1: AG base de la teoría (torneo k = 3, BLX-α 0.5, mutación gaussiana pm 0.05 σ 0.1, reemplazo elitista, población 50) durante 200 generaciones, con 2 arquitecturas fijas y 10 semillas, para decidir el número de generaciones y la regla de elección del individuo final. Sin test.",
+  "architectures": [
+    "n8 tanh n4 tanh n2",
+    "n8 tanh n6 tanh n4 tanh n2"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "workers": 11,
+  "train_tracks": [
+    "train_rapida",
+    "train_horquillas",
+    "train_tecnica",
+    "train_mixta"
+  ],
+  "val_tracks": [
+    "val_tecnica",
+    "val_rapida"
+  ],
+  "ga": {
+    "generations": 200,
+    "params": {
+      "pop_size": 50,
+      "tournament_k": 3,
+      "blx_alpha": 0.5,
+      "pc": 1.0,
+      "pm": 0.05,
+      "sigma": 0.1,
+      "init_range": 1.0
+    }
+  }
+}

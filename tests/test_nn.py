@@ -72,7 +72,7 @@ def test_numero_de_pesos_incorrecto():
 
 def test_red_conduce_en_el_entorno():
     """La red encaja con el entorno: I = tamaño de la observación, O = tamaño de la acción."""
-    track = load_track("train_ovalo")
+    track = load_track("train_rapida")
     env = RacingEnv(track)
     net = Network(make_word(len(env.reset()), [("tanh", 4), ("tanh", env.action_size)]))
     net.set_weights(np.random.default_rng(1).normal(size=net.n_params))

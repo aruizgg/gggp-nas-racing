@@ -1,0 +1,68 @@
+{
+  "name": null,
+  "description": "Fase 6, paso 1 bis: NAS como el paso 1 (PGGG 20 x 20, α = 0.573, 10 semillas 0–9), pero el R de cada arquitectura es la media de 3 entrenamientos del AG (runs 0–2), para no premiar redes frágiles con un entrenamiento afortunado. El run 0 se reutiliza del paso 1. Reanudable: cada entrenamiento se guarda en disco. Sin test.",
+  "grammar": "depurada",
+  "activations": [
+    "relu",
+    "tanh",
+    "sigmoid",
+    "linear"
+  ],
+  "train_tracks": [
+    "train_rapida",
+    "train_horquillas",
+    "train_tecnica",
+    "train_mixta"
+  ],
+  "val_tracks": [
+    "val_tecnica",
+    "val_rapida"
+  ],
+  "alpha": 0.5731,
+  "seed": 0,
+  "workers": 11,
+  "generations": 20,
+  "pggg": {
+    "pop_size": 20,
+    "max_depth": 18,
+    "tournament_k": 3,
+    "pc": 1.0,
+    "pm": 0.05,
+    "replacement": "generational"
+  },
+  "inner_ga": {
+    "generations": 100,
+    "trainings": 3,
+    "params": {
+      "pop_size": 50,
+      "tournament_k": 3,
+      "blx_alpha": 0.5,
+      "pc": 1.0,
+      "pm": 0.05,
+      "sigma": 0.1,
+      "init_range": 1.0,
+      "replacement": "generational"
+    }
+  },
+  "pggg_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "folder": "2026-12-02_nas_3ent",
+  "import_run0_from": "experiments/2026-12-01_nas_20x20/cache.pkl",
+  "pggg_seed": 8,
+  "store_dir": "experiments\\2026-12-02_nas_3ent\\entrenamientos",
+  "computed": {
+    "n_inputs": 8,
+    "n_outputs": 2,
+    "ct": 1490
+  }
+}

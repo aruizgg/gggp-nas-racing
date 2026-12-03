@@ -1,0 +1,287 @@
+{
+  "final": "n8 linear n2 linear n2",
+  "modelos": {
+    "n8 linear n2 linear n2": {
+      "run": 9,
+      "per_track": {
+        "train_rapida": {
+          "fitness": 1.8002,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0029,
+          "lap_s": 32.9
+        },
+        "train_horquillas": {
+          "fitness": 1.7479,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0019,
+          "lap_s": 38.5
+        },
+        "train_tecnica": {
+          "fitness": 1.7813,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0002,
+          "lap_s": 38.6
+        },
+        "train_mixta": {
+          "fitness": 1.7833,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0022,
+          "lap_s": 36.0
+        },
+        "val_tecnica": {
+          "fitness": 1.7817,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0005,
+          "lap_s": 34.3
+        },
+        "val_rapida": {
+          "fitness": 1.7909,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.003,
+          "lap_s": 36.6
+        },
+        "test_tecnica": {
+          "fitness": 1.7674,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0007,
+          "lap_s": 30.8
+        },
+        "test_rapida": {
+          "fitness": 1.7864,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0029,
+          "lap_s": 33.0
+        }
+      },
+      "R_train": 1.778175,
+      "R_val": 1.7863,
+      "R_test": 1.7769
+    },
+    "n8 tanh n4 tanh n2": {
+      "run": 9,
+      "per_track": {
+        "train_rapida": {
+          "fitness": 1.8045,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0001,
+          "lap_s": 32.2
+        },
+        "train_horquillas": {
+          "fitness": 1.7492,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0012,
+          "lap_s": 38.3
+        },
+        "train_tecnica": {
+          "fitness": 1.7836,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0027,
+          "lap_s": 38.2
+        },
+        "train_mixta": {
+          "fitness": 1.7851,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0013,
+          "lap_s": 35.7
+        },
+        "val_tecnica": {
+          "fitness": 1.7842,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0019,
+          "lap_s": 33.9
+        },
+        "val_rapida": {
+          "fitness": 1.7903,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0033,
+          "lap_s": 36.7
+        },
+        "test_tecnica": {
+          "fitness": 0.7464,
+          "finished": false,
+          "crashed": true,
+          "progress": 0.9464,
+          "lap_s": null
+        },
+        "test_rapida": {
+          "fitness": 1.7903,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0026,
+          "lap_s": 32.4
+        }
+      },
+      "R_train": 1.7806,
+      "R_val": 1.78725,
+      "R_test": 1.2683499999999999
+    },
+    "n8 tanh n6 tanh n4 tanh n2": {
+      "run": 5,
+      "per_track": {
+        "train_rapida": {
+          "fitness": 1.8027,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0025,
+          "lap_s": 32.5
+        },
+        "train_horquillas": {
+          "fitness": 1.7439,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0026,
+          "lap_s": 39.1
+        },
+        "train_tecnica": {
+          "fitness": 1.7824,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0016,
+          "lap_s": 38.4
+        },
+        "train_mixta": {
+          "fitness": 1.7839,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0029,
+          "lap_s": 35.9
+        },
+        "val_tecnica": {
+          "fitness": 1.781,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0023,
+          "lap_s": 34.4
+        },
+        "val_rapida": {
+          "fitness": 1.7914,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0016,
+          "lap_s": 36.5
+        },
+        "test_tecnica": {
+          "fitness": 1.7711,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.002,
+          "lap_s": 30.3
+        },
+        "test_rapida": {
+          "fitness": 1.7916,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0018,
+          "lap_s": 32.2
+        }
+      },
+      "R_train": 1.778225,
+      "R_val": 1.7862,
+      "R_test": 1.78135
+    },
+    "controlador a mano": {
+      "run": null,
+      "per_track": {
+        "train_rapida": {
+          "fitness": 1.7243,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0014,
+          "lap_s": 45.4
+        },
+        "train_horquillas": {
+          "fitness": 1.6483,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0012,
+          "lap_s": 53.7
+        },
+        "train_tecnica": {
+          "fitness": 1.7059,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0003,
+          "lap_s": 51.9
+        },
+        "train_mixta": {
+          "fitness": 1.7158,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0017,
+          "lap_s": 47.2
+        },
+        "val_tecnica": {
+          "fitness": 1.704,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0027,
+          "lap_s": 46.5
+        },
+        "val_rapida": {
+          "fitness": 1.724,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.001,
+          "lap_s": 48.3
+        },
+        "test_tecnica": {
+          "fitness": 1.6934,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0009,
+          "lap_s": 40.6
+        },
+        "test_rapida": {
+          "fitness": 1.7178,
+          "finished": true,
+          "crashed": false,
+          "progress": 1.0023,
+          "lap_s": 43.6
+        }
+      },
+      "R_train": 1.698575,
+      "R_val": 1.714,
+      "R_test": 1.7056
+    }
+  },
+  "arquitecturas": {
+    "n8 linear n2 linear n2": {
+      "r_test_mean": 1.7100450000000003,
+      "r_test_std": 0.16595122092048614,
+      "r_test_min": 1.2173,
+      "pairs_finished": 19,
+      "pairs": 20,
+      "r_val_mean": 1.7704622897153768
+    },
+    "n8 tanh n4 tanh n2": {
+      "r_test_mean": 1.723375,
+      "r_test_std": 0.15170176704639934,
+      "r_test_min": 1.2683499999999999,
+      "pairs_finished": 19,
+      "pairs": 20,
+      "r_val_mean": 1.779585687005547
+    },
+    "n8 tanh n6 tanh n4 tanh n2": {
+      "r_test_mean": 1.7110299999999998,
+      "r_test_std": 0.15421581177038887,
+      "r_test_min": 1.25985,
+      "pairs_finished": 19,
+      "pairs": 20,
+      "r_val_mean": 1.766882167863963
+    }
+  }
+}

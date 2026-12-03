@@ -1,0 +1,148 @@
+{
+  "name": "ag_parametros",
+  "description": "Fase 3, paso 3: parámetros del AG real con el reemplazo generacional con 1 élite adoptado en el paso 2. Un parámetro cada vez respecto a la base, con el mismo presupuesto (~4 950 evaluaciones), 2 redes fijas × 10 semillas, comparados dentro de cada grupo. Sin test.",
+  "architectures": [
+    "n8 tanh n4 tanh n2",
+    "n8 tanh n6 tanh n4 tanh n2"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "workers": 11,
+  "train_tracks": [
+    "train_rapida",
+    "train_horquillas",
+    "train_tecnica",
+    "train_mixta"
+  ],
+  "val_tracks": [
+    "val_tecnica",
+    "val_rapida"
+  ],
+  "ga": {
+    "generations": 100,
+    "params": {
+      "pop_size": 50,
+      "tournament_k": 3,
+      "blx_alpha": 0.5,
+      "pc": 1.0,
+      "pm": 0.05,
+      "sigma": 0.1,
+      "init_range": 1.0
+    }
+  },
+  "groups": [
+    "k del torneo",
+    "alfa del BLX",
+    "pm",
+    "sigma",
+    "poblacion"
+  ],
+  "variants": {
+    "base": {
+      "params": {
+        "replacement": "generational"
+      },
+      "descripcion": "AG del paso 2: torneo k = 3, BLX-α 0.5, gaussiana pm 0.05 σ 0.1, generacional con 1 élite, 50 × 100"
+    },
+    "k_2": {
+      "group": "k del torneo",
+      "params": {
+        "replacement": "generational",
+        "tournament_k": 2
+      },
+      "descripcion": "Torneo k = 2"
+    },
+    "k_5": {
+      "group": "k del torneo",
+      "params": {
+        "replacement": "generational",
+        "tournament_k": 5
+      },
+      "descripcion": "Torneo k = 5"
+    },
+    "alfa_0.25": {
+      "group": "alfa del BLX",
+      "params": {
+        "replacement": "generational",
+        "blx_alpha": 0.25
+      },
+      "descripcion": "BLX-α con α = 0.25"
+    },
+    "alfa_0.75": {
+      "group": "alfa del BLX",
+      "params": {
+        "replacement": "generational",
+        "blx_alpha": 0.75
+      },
+      "descripcion": "BLX-α con α = 0.75"
+    },
+    "alfa_1": {
+      "group": "alfa del BLX",
+      "params": {
+        "replacement": "generational",
+        "blx_alpha": 1.0
+      },
+      "descripcion": "BLX-α con α = 1"
+    },
+    "pm_0.01": {
+      "group": "pm",
+      "params": {
+        "replacement": "generational",
+        "pm": 0.01
+      },
+      "descripcion": "pm = 0.01"
+    },
+    "pm_0.03": {
+      "group": "pm",
+      "params": {
+        "replacement": "generational",
+        "pm": 0.03
+      },
+      "descripcion": "pm = 0.03"
+    },
+    "sigma_0.05": {
+      "group": "sigma",
+      "params": {
+        "replacement": "generational",
+        "sigma": 0.05
+      },
+      "descripcion": "σ = 0.05"
+    },
+    "sigma_0.2": {
+      "group": "sigma",
+      "params": {
+        "replacement": "generational",
+        "sigma": 0.2
+      },
+      "descripcion": "σ = 0.2"
+    },
+    "pob_30": {
+      "group": "poblacion",
+      "params": {
+        "replacement": "generational",
+        "pop_size": 30
+      },
+      "descripcion": "30 individuos × 170 generaciones (≈ 4 960 evaluaciones)",
+      "generations": 170
+    },
+    "pob_100": {
+      "group": "poblacion",
+      "params": {
+        "replacement": "generational",
+        "pop_size": 100
+      },
+      "descripcion": "100 individuos × 49 generaciones (≈ 4 950 evaluaciones)",
+      "generations": 49
+    }
+  }
+}

@@ -27,8 +27,8 @@ class Renderer:
     def draw(self, env, text=""):
         t = self.track
         self.screen.fill(BG)
-        pygame.draw.polygon(self.screen, ASPHALT, self.to_px(t.right))
-        pygame.draw.polygon(self.screen, BG, self.to_px(t.left))
+        pygame.draw.polygon(self.screen, ASPHALT, self.to_px(t.outer))
+        pygame.draw.polygon(self.screen, BG, self.to_px(t.inner))
         for b in (t.left, t.right):
             pygame.draw.lines(self.screen, BORDER, True, self.to_px(b), 2)
 
@@ -86,8 +86,8 @@ class PopulationRenderer:
             scale = (panel - 2 * margin) / max(hi - lo)
             off = np.array([k * panel, header]) + (panel - (hi - lo) * scale) / 2
             self.view.append((lo, scale, off, (hi[1] - lo[1]) * scale))
-            pygame.draw.polygon(self.background, ASPHALT, self.to_px(t.right, k))
-            pygame.draw.polygon(self.background, BG, self.to_px(t.left, k))
+            pygame.draw.polygon(self.background, ASPHALT, self.to_px(t.outer, k))
+            pygame.draw.polygon(self.background, BG, self.to_px(t.inner, k))
             for b in (t.left, t.right):
                 pygame.draw.lines(self.background, BORDER, True, self.to_px(b, k), 1)
 

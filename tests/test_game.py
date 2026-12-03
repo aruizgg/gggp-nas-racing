@@ -1,11 +1,9 @@
 import numpy as np
 import pytest
 
-from src.game import TEST_TRACK, TRAIN_TRACKS, RacingEnv, Track, load_track, simulate
+from src.game import ALL_TRACKS, RacingEnv, Track, load_track, simulate
 from src.game.controllers import make_rule_controller
 from src.game.sensors import cast_rays
-
-ALL_TRACKS = TRAIN_TRACKS + [TEST_TRACK]
 
 
 def square_track(width=10):

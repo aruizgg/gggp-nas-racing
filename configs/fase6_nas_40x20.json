@@ -1,0 +1,60 @@
+{
+  "name": "nas_40x20",
+  "description": "Fase 6, paso 2: como el paso 1 pero con población 40 (40 x 20, 820 evaluaciones por ejecución): más exploración antes de converger. 10 semillas de la PGGG (0–9), caché compartida que parte de la del paso 1 (el R de cada palabra es el mismo). Sin test.",
+  "grammar": "depurada",
+  "activations": [
+    "relu",
+    "tanh",
+    "sigmoid",
+    "linear"
+  ],
+  "train_tracks": [
+    "train_rapida",
+    "train_horquillas",
+    "train_tecnica",
+    "train_mixta"
+  ],
+  "val_tracks": [
+    "val_tecnica",
+    "val_rapida"
+  ],
+  "alpha": 0.5731,
+  "seed": 0,
+  "workers": 11,
+  "generations": 20,
+  "pggg": {
+    "pop_size": 40,
+    "max_depth": 18,
+    "tournament_k": 3,
+    "pc": 1.0,
+    "pm": 0.05,
+    "replacement": "generational"
+  },
+  "inner_ga": {
+    "generations": 100,
+    "trainings": 1,
+    "params": {
+      "pop_size": 50,
+      "tournament_k": 3,
+      "blx_alpha": 0.5,
+      "pc": 1.0,
+      "pm": 0.05,
+      "sigma": 0.1,
+      "init_range": 1.0,
+      "replacement": "generational"
+    }
+  },
+  "pggg_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "cache_from": "experiments/2026-12-01_nas_20x20/cache.pkl"
+}

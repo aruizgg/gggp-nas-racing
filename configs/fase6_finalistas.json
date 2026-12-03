@@ -1,0 +1,48 @@
+{
+  "name": "nas_finalistas",
+  "description": "Fase 6, paso 3: las 10 mejores arquitecturas de la NAS (paso 1) y, como referencia, las dos redes fijas de la fase 3, entrenadas cada una con 10 semillas del AG final (run 0 = el entrenamiento de la NAS). Ganadora: mayor fitness medio (α = 0.573, Ct = 1490). Sin test.",
+  "finalists": [
+    "n8 linear n2 tanh n2 linear n2",
+    "n8 relu n2 linear n2",
+    "n8 tanh n2 linear n2",
+    "n8 relu n2 linear n3 linear n2",
+    "n8 linear n3 tanh n2",
+    "n8 tanh n2 linear n3 linear n2",
+    "n8 linear n2 linear n2 tanh n2",
+    "n8 linear n2 tanh n3 linear n2",
+    "n8 tanh n2 tanh n2",
+    "n8 linear n2 linear n2"
+  ],
+  "references": [
+    "n8 tanh n4 tanh n2",
+    "n8 tanh n6 tanh n4 tanh n2"
+  ],
+  "runs": 10,
+  "seed": 0,
+  "workers": 11,
+  "alpha": 0.5731,
+  "ct": 1490,
+  "train_tracks": [
+    "train_rapida",
+    "train_horquillas",
+    "train_tecnica",
+    "train_mixta"
+  ],
+  "val_tracks": [
+    "val_tecnica",
+    "val_rapida"
+  ],
+  "ga": {
+    "generations": 100,
+    "params": {
+      "pop_size": 50,
+      "tournament_k": 3,
+      "blx_alpha": 0.5,
+      "pc": 1.0,
+      "pm": 0.05,
+      "sigma": 0.1,
+      "init_range": 1.0,
+      "replacement": "generational"
+    }
+  }
+}

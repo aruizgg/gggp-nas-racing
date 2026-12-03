@@ -42,10 +42,10 @@ class Track:
         self.name = name
         self.width = float(width)
         c = resample_closed(catmull_rom_closed(control_points), spacing)
-        # Sentido antihorario para que la normal izquierda apunte al interior.
+        # Se respeta el sentido de la vuelta en el que se definió la pista (horario o
+        # antihorario): así hay circuitos que giran más a derechas y otros a izquierdas.
         area = 0.5 * np.sum(c[:, 0] * np.roll(c[:, 1], -1) - np.roll(c[:, 0], -1) * c[:, 1])
-        if area < 0:
-            c = c[::-1].copy()
+        self.clockwise = bool(area < 0)
         self.center = c
         self.n = len(c)
 
@@ -60,6 +60,8 @@ class Track:
         normal = np.column_stack([-self.tangent[:, 1], self.tangent[:, 0]])
         self.left = c + normal * self.width / 2
         self.right = c - normal * self.width / 2
+        # Borde interior y exterior del circuito (solo para dibujar).
+        self.inner, self.outer = (self.right, self.left) if self.clockwise else (self.left, self.right)
 
         # Segmentos de borde (A -> B) para el raycasting.
         self.wall_a = np.vstack([self.left, self.right])

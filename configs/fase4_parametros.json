@@ -1,0 +1,107 @@
+{
+  "name": "pggg_parametros",
+  "description": "Fase 4, paso 4: parámetros de la PGGG con la configuración del paso 3 (gramática depurada, GBIM, WX, GBM pm 0.05, torneo 3, generacional con 1 élite, 20 ind., D = 18). Un parámetro cada vez, mismo presupuesto (~400 evaluaciones), 6 objetivos x 30 semillas, comparación con la base por la distancia final del mejor (permutación estratificada por objetivo).",
+  "n_inputs": 8,
+  "n_outputs": 2,
+  "activations": [
+    "relu",
+    "tanh",
+    "sigmoid",
+    "linear"
+  ],
+  "targets": {
+    "minima": "n8 linear n1 tanh n2",
+    "ancha": "n8 relu n16 tanh n2",
+    "profunda_estrecha": "n8 tanh n3 relu n3 tanh n3 sigmoid n3 tanh n2",
+    "profunda_ancha": "n8 relu n10 tanh n6 relu n4 linear n2",
+    "cuello_botella": "n8 tanh n2 relu n9 tanh n2",
+    "intermedia": "n8 tanh n6 relu n4 tanh n2"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "generations": 20,
+  "pggg": {
+    "pop_size": 20,
+    "max_depth": 18,
+    "tournament_k": 3,
+    "pc": 1.0,
+    "pm": 0.05,
+    "replacement": "generational"
+  },
+  "grammar": "depurada",
+  "budget_generations": 20,
+  "checkpoints": [
+    20
+  ],
+  "workers": 11,
+  "variants": {
+    "base": {},
+    "pob_10": {
+      "group": "población",
+      "params": {
+        "pop_size": 10
+      },
+      "generations": 43
+    },
+    "pob_40": {
+      "group": "población",
+      "params": {
+        "pop_size": 40
+      },
+      "generations": 9
+    },
+    "D_22": {
+      "group": "profundidad máxima",
+      "params": {
+        "max_depth": 22
+      }
+    },
+    "k_2": {
+      "group": "k del torneo",
+      "params": {
+        "tournament_k": 2
+      }
+    },
+    "k_5": {
+      "group": "k del torneo",
+      "params": {
+        "tournament_k": 5
+      }
+    }
+  },
+  "groups": [
+    "población",
+    "profundidad máxima",
+    "k del torneo"
+  ]
+}

@@ -1,0 +1,11 @@
+# Fase 5, paso 2: ejecución piloto de la NAS
+
+**Qué se quería probar:** que la NAS completa funciona y cuánto cuesta. PGGG de la fase 4 (gramática depurada, GBIM, WX, GBM pm 0.05, torneo 3, generacional con 1 élite, 20 individuos × 20 generaciones, D = 18) con el AG final de la fase 3 como bucle interno (100 generaciones, un entrenamiento por arquitectura) y el fitness f = α·R/2 − (1−α)·CA/Ct con α = 0.573 y Ct = 1 490. Una sola semilla (`pggg_seed` = 0, `seed` = 0). Sin test.
+
+**Resultado:**
+- **Mejor arquitectura:** `n8 relu n2 linear n2` (1 capa oculta de 2 neuronas relu, salida lineal, 20 conexiones), R = 1.781, f = 0.5045. La encontró en la generación 1 y no cambió después.
+- **Las mejores forman una meseta de redes pequeñas:** las 12 primeras tienen 20–44 conexiones y R entre 1.771 y 1.784 (`n8 tanh n2 linear n2`, 20, 1.781; `n8 linear n2 linear n2 tanh n2`, 24, 1.781; `n8 tanh n2 tanh n2`, 20, 1.775; `n8 tanh n3 tanh n2`, 30, 1.783; …). Las diferencias de R entre ellas (~0.01) son del orden del ruido de un entrenamiento (± 0.004 entre semillas en la fase 3).
+- **Coste:** 89 minutos. De las 400 evaluaciones, solo 70 fueron entrenamientos nuevos; 330 (82 %) salieron de la caché. Mediana de 5 minutos por entrenamiento. 36 de las 70 arquitecturas tienen R > 1.
+- **Convergencia temprana:** 61 de las 70 arquitecturas se entrenaron en las 6 primeras generaciones; después apenas entran arquitecturas nuevas y la diversidad baja al 15–20 % (con el fitness artificial se mantenía en torno al 60 %). La mitad de las redes no conducen (R ≈ 0) y las pocas buenas acaparan la selección.
+
+**Conclusión:** la NAS funciona y encuentra en pocas generaciones redes pequeñas que conducen tan bien como las de la fase 3 (R 1.78 con 20 conexiones, frente a 1.78 con 50–80). Como la cima es una meseta, el ganador de una ejecución depende en parte del ruido del entrenamiento: en la fase 6 se usarán varias semillas de la PGGG y se reevaluarán las finalistas con varios entrenamientos. Como la caché ahorra el 82 % y la población converge pronto, se probará una población mayor. Gráficas: `plots/convergencia_pggg.png`, `plots/tamano_redes.png`, `plots/tamano_vs_rendimiento.png` y `plots/trayectorias_mejor.png` (pistas de entrenamiento y validación). Todas las arquitecturas entrenadas en `archs.csv`.

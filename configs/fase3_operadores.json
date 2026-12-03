@@ -1,0 +1,129 @@
+{
+  "name": "ag_operadores",
+  "description": "Fase 3, paso 2: variantes de los operadores del AG real de la teoría (Temas 2.1 y 2.2), una cada vez respecto a la base, con el mismo presupuesto (~5 050 evaluaciones), 2 redes fijas × 10 semillas. Resultados comparados dentro de cada grupo. Sin test.",
+  "architectures": [
+    "n8 tanh n4 tanh n2",
+    "n8 tanh n6 tanh n4 tanh n2"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "workers": 11,
+  "train_tracks": [
+    "train_rapida",
+    "train_horquillas",
+    "train_tecnica",
+    "train_mixta"
+  ],
+  "val_tracks": [
+    "val_tecnica",
+    "val_rapida"
+  ],
+  "ga": {
+    "generations": 100,
+    "params": {
+      "pop_size": 50,
+      "tournament_k": 3,
+      "blx_alpha": 0.5,
+      "pc": 1.0,
+      "pm": 0.05,
+      "sigma": 0.1,
+      "init_range": 1.0
+    }
+  },
+  "groups": [
+    "selección",
+    "cruce",
+    "mutación",
+    "reemplazo"
+  ],
+  "variants": {
+    "base": {
+      "descripcion": "Torneo k = 3, BLX-α 0.5, mutación gaussiana pm 0.05 fija, reemplazo elitista (μ+λ)"
+    },
+    "torneo_k2": {
+      "group": "selección",
+      "params": {
+        "tournament_k": 2
+      },
+      "descripcion": "Torneo k = 2"
+    },
+    "ruleta": {
+      "group": "selección",
+      "params": {
+        "selection": "roulette"
+      },
+      "descripcion": "Ruleta / universal estocástico"
+    },
+    "cruce_plano": {
+      "group": "cruce",
+      "params": {
+        "blx_alpha": 0.0
+      },
+      "descripcion": "Cruce plano (BLX-α con α = 0)"
+    },
+    "blx_1": {
+      "group": "cruce",
+      "params": {
+        "blx_alpha": 1.0
+      },
+      "descripcion": "BLX-α con α = 1"
+    },
+    "mmx": {
+      "group": "cruce",
+      "params": {
+        "crossover": "mmx"
+      },
+      "descripcion": "Cruce morfológico (3 padres)"
+    },
+    "sin_mutacion": {
+      "group": "mutación",
+      "params": {
+        "pm": 0.0
+      },
+      "descripcion": "Sin mutación (pm = 0)"
+    },
+    "pm_dinamica": {
+      "group": "mutación",
+      "params": {
+        "pm_schedule": "dynamic",
+        "pm_min": 0.01
+      },
+      "descripcion": "pm dinámica: de 0.01 a 0.05 según la fracción de genes convergidos"
+    },
+    "estacionario": {
+      "group": "reemplazo",
+      "params": {
+        "replacement": "steady",
+        "tg": 0.2
+      },
+      "generations": 500,
+      "descripcion": "Estacionario (Tg = 0.2: 10 hijos sustituyen a los 10 peores); 500 generaciones = mismas evaluaciones"
+    },
+    "generacional": {
+      "group": "reemplazo",
+      "params": {
+        "replacement": "generational"
+      },
+      "descripcion": "Generacional con 1 élite (49 hijos por generación)"
+    },
+    "juicio_final": {
+      "group": "reemplazo",
+      "params": {
+        "replacement": "doomsday",
+        "doomsday_threshold": 0.6,
+        "doomsday_keep": 0.1
+      },
+      "descripcion": "Elitista + juicio final cuando el 60 % de los genes ha convergido: se conserva el 10 % mejor"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "nas_muestra",
+  "description": "Fase 5, paso 1: 34 arquitecturas distintas generadas con GBIM (gramática depurada, D = 18) más los 6 objetivos de la fase 4, entrenadas con el AG final (torneo 3, BLX-α 0.5, pm 0.05, σ 0.1, 50 ind., generacional con 1 élite, 100 generaciones), una semilla cada una. Para ver cómo se reparten R_val y las conexiones (elegir α del fitness) y estimar el coste de la NAS. Sin test.",
+  "n_inputs": 8,
+  "n_outputs": 2,
+  "activations": [
+    "relu",
+    "tanh",
+    "sigmoid",
+    "linear"
+  ],
+  "grammar": "depurada",
+  "max_depth": 18,
+  "sample_seed": 0,
+  "n_gbim": 34,
+  "extra": [
+    "n8 linear n1 tanh n2",
+    "n8 relu n16 tanh n2",
+    "n8 tanh n3 relu n3 tanh n3 sigmoid n3 tanh n2",
+    "n8 relu n10 tanh n6 relu n4 linear n2",
+    "n8 tanh n2 relu n9 tanh n2",
+    "n8 tanh n6 relu n4 tanh n2"
+  ],
+  "seed": 0,
+  "workers": 11,
+  "train_tracks": [
+    "train_rapida",
+    "train_horquillas",
+    "train_tecnica",
+    "train_mixta"
+  ],
+  "val_tracks": [
+    "val_tecnica",
+    "val_rapida"
+  ],
+  "ga": {
+    "generations": 100,
+    "params": {
+      "pop_size": 50,
+      "tournament_k": 3,
+      "blx_alpha": 0.5,
+      "pc": 1.0,
+      "pm": 0.05,
+      "sigma": 0.1,
+      "init_range": 1.0,
+      "replacement": "generational"
+    }
+  }
+}

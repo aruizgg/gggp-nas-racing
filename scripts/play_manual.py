@@ -21,7 +21,7 @@ from src.game.render import Renderer  # noqa: E402
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     auto = "--auto" in sys.argv
-    track = load_track(args[0] if args else "train_ovalo")
+    track = load_track(args[0] if args else "train_rapida")
     env = RacingEnv(track)
     ren = Renderer(track)
     ctrl = make_rule_controller(env.cfg.n_rays)

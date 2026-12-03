@@ -1,0 +1,50 @@
+{
+  "name": "nas_3ent_finalistas",
+  "description": "Fase 6, paso 3 bis: las 10 mejores arquitecturas de la NAS con 3 entrenamientos (2026-12-02_nas_3ent) y la red fija de 2 capas de la fase 3 como referencia (la de 1 capa ya está entre las 10), entrenadas con 10 semillas NUEVAS del AG (runs 3–12, que la NAS no usó). Ganadora: mayor fitness medio (α = 0.573, Ct = 1490). Reanudable. Sin test.",
+  "finalists": [
+    "n8 linear n2 linear n2",
+    "n8 linear n3 tanh n2",
+    "n8 tanh n3 tanh n2",
+    "n8 tanh n2 tanh n2",
+    "n8 tanh n3 linear n2",
+    "n8 linear n3 linear n2",
+    "n8 linear n4 linear n2",
+    "n8 tanh n4 tanh n2",
+    "n8 relu n3 linear n2 tanh n2",
+    "n8 tanh n3 linear n2 linear n2"
+  ],
+  "references": [
+    "n8 tanh n6 tanh n4 tanh n2"
+  ],
+  "runs": 10,
+  "seed": 0,
+  "workers": 11,
+  "alpha": 0.5731,
+  "ct": 1490,
+  "train_tracks": [
+    "train_rapida",
+    "train_horquillas",
+    "train_tecnica",
+    "train_mixta"
+  ],
+  "val_tracks": [
+    "val_tecnica",
+    "val_rapida"
+  ],
+  "ga": {
+    "generations": 100,
+    "params": {
+      "pop_size": 50,
+      "tournament_k": 3,
+      "blx_alpha": 0.5,
+      "pc": 1.0,
+      "pm": 0.05,
+      "sigma": 0.1,
+      "init_range": 1.0,
+      "replacement": "generational"
+    }
+  },
+  "folder": "2026-12-03_nas_3ent_finalistas",
+  "run_offset": 3,
+  "nas_results": "experiments/2026-12-02_nas_3ent/arquitecturas.csv"
+}

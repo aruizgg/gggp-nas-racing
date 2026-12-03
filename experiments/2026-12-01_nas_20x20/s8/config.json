@@ -1,0 +1,65 @@
+{
+  "name": "nas_20x20/s8",
+  "description": "Fase 6, paso 1: NAS con 10 semillas de la PGGG (0–9), configuración de la fase 4 (gramática depurada, GBIM, WX, GBM pm 0.05, torneo 3, generacional con 1 élite, 20 x 20, D = 18), AG de la fase 3 (100 generaciones, un entrenamiento por arquitectura, seed 0), α = 0.573. Caché compartida entre semillas. Sin test.",
+  "grammar": "depurada",
+  "activations": [
+    "relu",
+    "tanh",
+    "sigmoid",
+    "linear"
+  ],
+  "train_tracks": [
+    "train_rapida",
+    "train_horquillas",
+    "train_tecnica",
+    "train_mixta"
+  ],
+  "val_tracks": [
+    "val_tecnica",
+    "val_rapida"
+  ],
+  "alpha": 0.5731,
+  "seed": 0,
+  "workers": 11,
+  "generations": 20,
+  "pggg": {
+    "pop_size": 20,
+    "max_depth": 18,
+    "tournament_k": 3,
+    "pc": 1.0,
+    "pm": 0.05,
+    "replacement": "generational"
+  },
+  "inner_ga": {
+    "generations": 100,
+    "trainings": 1,
+    "params": {
+      "pop_size": 50,
+      "tournament_k": 3,
+      "blx_alpha": 0.5,
+      "pc": 1.0,
+      "pm": 0.05,
+      "sigma": 0.1,
+      "init_range": 1.0,
+      "replacement": "generational"
+    }
+  },
+  "pggg_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "pggg_seed": 8,
+  "computed": {
+    "n_inputs": 8,
+    "n_outputs": 2,
+    "ct": 1490
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "pggg_base",
+  "description": "Fase 4, paso 2: PGGG base (GBIM, WX, GBM pm 0.05, torneo k = 3, generacional con 1 élite, 20 individuos, D = 18, gramática ambigua) con fitness artificial sobre 6 objetivos variados y 10 semillas, durante 100 generaciones para ver la duración; el presupuesto previsto es G = 20 (~400 evaluaciones). Sin juego.",
+  "n_inputs": 8,
+  "n_outputs": 2,
+  "activations": [
+    "relu",
+    "tanh",
+    "sigmoid",
+    "linear"
+  ],
+  "targets": {
+    "minima": "n8 linear n1 tanh n2",
+    "ancha": "n8 relu n16 tanh n2",
+    "profunda_estrecha": "n8 tanh n3 relu n3 tanh n3 sigmoid n3 tanh n2",
+    "profunda_ancha": "n8 relu n10 tanh n6 relu n4 linear n2",
+    "cuello_botella": "n8 tanh n2 relu n9 tanh n2",
+    "intermedia": "n8 tanh n6 relu n4 tanh n2"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "generations": 100,
+  "pggg": {
+    "pop_size": 20,
+    "max_depth": 18,
+    "tournament_k": 3,
+    "pc": 1.0,
+    "pm": 0.05,
+    "replacement": "generational"
+  },
+  "grammar": "ambigua",
+  "budget_generations": 20,
+  "checkpoints": [
+    10,
+    20,
+    30,
+    50,
+    100
+  ],
+  "workers": 11,
+  "variants": {
+    "base": {}
+  }
+}

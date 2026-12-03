@@ -1,0 +1,11 @@
+{
+  "folder": "2026-12-03_evaluacion_final",
+  "description": "Fase 6, paso 4: evaluación final en test, una sola vez. Modelo final: n8 linear n2 linear n2 (mayor fitness medio en la reevaluación de finalistas), con los pesos de su mejor entrenamiento en validación. Referencias: n8 tanh n4 tanh n2 (la que mejor conduce en validación), n8 tanh n6 tanh n4 tanh n2 (red fija de 2 capas de la fase 3) y el controlador hecho a mano. Además, los 10 entrenamientos de cada arquitectura en test.",
+  "final": "n8 linear n2 linear n2",
+  "references": [
+    "n8 tanh n4 tanh n2",
+    "n8 tanh n6 tanh n4 tanh n2"
+  ],
+  "trainings_dir": "experiments/2026-12-03_nas_3ent_finalistas/entrenamientos",
+  "runs": 10
+}

@@ -100,3 +100,31 @@ class Network:
         for (W, b), (act, _) in zip(self.weights, self.layers):
             h = ACTIVATIONS[act](h @ W + b)
         return h
+
+
+class BatchNetwork:
+    """La misma arquitectura con los pesos de N individuos a la vez (población del AG).
+
+    `weights` es una matriz (N, n_params) con el mismo reparto que Network.set_weights.
+    Llamada como política de simulate_batch: (obs de los coches vivos, sus índices) -> acciones.
+    """
+
+    def __init__(self, word, weights):
+        self.net = Network(word)
+        weights = np.asarray(weights, dtype=float)
+        if weights.ndim != 2 or weights.shape[1] != self.net.n_params:
+            raise ValueError(f"se esperaba una matriz (N, {self.net.n_params}) y hay {weights.shape}")
+        self.layers = []
+        k = 0
+        for (n_in, n_out), (act, _) in zip(self.net.shapes, self.net.layers):
+            W = weights[:, k:k + n_in * n_out].reshape(-1, n_in, n_out)
+            k += n_in * n_out
+            b = weights[:, k:k + n_out]
+            k += n_out
+            self.layers.append((W, b, ACTIVATIONS[act]))
+
+    def __call__(self, obs, ids):
+        h = np.asarray(obs, dtype=float)
+        for W, b, f in self.layers:
+            h = f(np.einsum("mi,mio->mo", h, W[ids]) + b[ids])
+        return h

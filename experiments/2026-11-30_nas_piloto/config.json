@@ -1,0 +1,53 @@
+{
+  "name": "nas_piloto",
+  "description": "Fase 5, paso 2: ejecución piloto de la NAS (una semilla). PGGG de la fase 4 (gramática depurada, GBIM, WX, GBM pm 0.05, torneo 3, generacional con 1 élite, 20 x 20, D = 18) con el AG final de la fase 3 como bucle interno (100 generaciones, un entrenamiento por arquitectura). Fitness f = α·R/2 − (1−α)·CA/Ct con α = 0.573 (100 conexiones = 0.1 de R). Sin test.",
+  "grammar": "depurada",
+  "activations": [
+    "relu",
+    "tanh",
+    "sigmoid",
+    "linear"
+  ],
+  "train_tracks": [
+    "train_rapida",
+    "train_horquillas",
+    "train_tecnica",
+    "train_mixta"
+  ],
+  "val_tracks": [
+    "val_tecnica",
+    "val_rapida"
+  ],
+  "alpha": 0.5731,
+  "seed": 0,
+  "pggg_seed": 0,
+  "workers": 11,
+  "generations": 20,
+  "pggg": {
+    "pop_size": 20,
+    "max_depth": 18,
+    "tournament_k": 3,
+    "pc": 1.0,
+    "pm": 0.05,
+    "replacement": "generational"
+  },
+  "inner_ga": {
+    "generations": 100,
+    "trainings": 1,
+    "params": {
+      "pop_size": 50,
+      "tournament_k": 3,
+      "blx_alpha": 0.5,
+      "pc": 1.0,
+      "pm": 0.05,
+      "sigma": 0.1,
+      "init_range": 1.0,
+      "replacement": "generational"
+    }
+  },
+  "computed": {
+    "n_inputs": 8,
+    "n_outputs": 2,
+    "ct": 1490
+  }
+}
